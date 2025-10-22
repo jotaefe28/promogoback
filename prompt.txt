@@ -1,0 +1,291 @@
+/**
+ * PROMPT PARA IA - GENERACIÓN BACKEND PROMOGO
+ * 
+ * Actúa como un desarrollador backend senior y experto en arquitectura de software. 
+ * Necesito que generes la estructura completa de un backend para la siguiente idea de negocio:
+ * 
+ * **PromoGo** es una plataforma web (PWA) que centraliza descuentos, promociones y cupones 
+ * de comercios locales y grandes marcas, mostrando ofertas según ubicación del usuario y categoría.
+ */
+
+// ==================== ESPECIFICACIONES TÉCNICAS ====================
+
+/**
+ * Stack Tecnológico Obligatorio:
+ * - Node.js v18+ con Express.js
+ * - MySQL con pool de conexiones
+ * - JWT con cookies httpOnly + Redis para sesiones
+ * - Cloudinary para almacenamiento de imágenes
+ * - Validación con Joi
+ * - Testing con Jest
+ * - Documentación con Swagger
+ * - Winston para logging estructurado
+ * - Rate limiting con express-rate-limit
+ * - Helmet.js para headers de seguridad
+ */
+
+/**
+ * Arquitectura Base (usar como referencia mi backend POS exitoso):
+ * - Estructura MVC modular y escalable
+ * - Middleware de autenticación JWT robusto
+ * - Pool de conexiones MySQL optimizado
+ * - Manejo de errores centralizado
+ * - Stored procedures para operaciones críticas
+ * - Sistema de roles y permisos granular
+ * - Validación de entrada en todos los endpoints
+ */
+
+// ==================== FUNCIONALIDADES CORE ====================
+
+/**
+ * 1. Sistema de Autenticación:
+ * - Registro/login para usuarios, negocios y admins
+ * - JWT con refresh tokens
+ * - Verificación por email
+ * - Reset de contraseña
+ * - Rate limiting en auth endpoints
+ * - Bloqueo de cuentas tras intentos fallidos
+ * 
+ * 2. Gestión de Usuarios:
+ * - CRUD completo con roles (user, business, admin)
+ * - Perfil con preferencias y ubicación
+ * - Historial de cupones utilizados
+ * - Sistema de favoritos
+ * 
+ * 3. Gestión de Negocios:
+ * - Registro y verificación de negocios
+ * - Dashboard para crear/editar promociones
+ * - Analytics básicos de redenciones
+ * - Geolocalización con coordenadas
+ * 
+ * 4. Sistema de Promociones:
+ * - CRUD con imágenes, categorías, fechas
+ * - Estados: draft, active, expired, paused
+ * - Geolocalización (radio de alcance)
+ * - Límites de uso y validaciones
+ * - Sistema de aprobación por admin
+ * 
+ * 5. Sistema de Cupones:
+ * - Generación automática de códigos únicos
+ * - Validación y redención con QR
+ * - Historial de uso
+ * - Prevención de fraude y uso duplicado
+ * 
+ * 6. Geolocalización:
+ * - Endpoint "cerca de mí" optimizado
+ * - Cálculo de distancias eficiente
+ * - Cache de ubicaciones frecuentes
+ */
+
+// ==================== ESTRUCTURA DE DIRECTORIOS REQUERIDA ====================
+
+/**
+ * promogo-backend/
+ * ├── src/
+ * │   ├── app.js
+ * │   ├── server.js
+ * │   ├── config/
+ * │   │   ├── database.js
+ * │   │   ├── redis.js
+ * │   │   ├── cloudinary.js
+ * │   │   └── swagger.js
+ * │   ├── controllers/
+ * │   │   ├── authController.js
+ * │   │   ├── userController.js
+ * │   │   ├── businessController.js
+ * │   │   ├── promotionController.js
+ * │   │   └── couponController.js
+ * │   ├── models/
+ * │   │   ├── User.js
+ * │   │   ├── Business.js
+ * │   │   ├── Promotion.js
+ * │   │   ├── Coupon.js
+ * │   │   └── index.js
+ * │   ├── routes/
+ * │   │   ├── auth.js
+ * │   │   ├── users.js
+ * │   │   ├── businesses.js
+ * │   │   ├── promotions.js
+ * │   │   └── coupons.js
+ * │   ├── middleware/
+ * │   │   ├── auth.js
+ * │   │   ├── validation.js
+ * │   │   ├── rateLimiter.js
+ * │   │   ├── errorHandler.js
+ * │   │   └── security.js
+ * │   ├── services/
+ * │   │   ├── authService.js
+ * │   │   ├── geoService.js
+ * │   │   ├── imageService.js
+ * │   │   ├── emailService.js
+ * │   │   └── qrService.js
+ * │   ├── utils/
+ * │   │   ├── jwt.js
+ * │   │   ├── bcrypt.js
+ * │   │   ├── validators.js
+ * │   │   └── constants.js
+ * │   ├── validators/
+ * │   │   ├── authValidators.js
+ * │   │   ├── userValidators.js
+ * │   │   ├── businessValidators.js
+ * │   │   └── promotionValidators.js
+ * │   └── jobs/ (para tareas async)
+ * │       ├── emailQueue.js
+ * │       └── notificationQueue.js
+ * ├── sql/
+ * │   ├── schema.sql
+ * │   ├── stored_procedures/
+ * │   │   ├── redeem_coupon.sql
+ * │   │   ├── nearby_promotions.sql
+ * │   │   └── user_analytics.sql
+ * │   └── seeds/
+ * │       ├── categories.sql
+ * │       ├── demo_businesses.sql
+ * │       └── sample_promotions.sql
+ * ├── tests/
+ * │   ├── auth.test.js
+ * │   ├── promotions.test.js
+ * │   └── coupons.test.js
+ * ├── docs/
+ * │   ├── swagger.yaml
+ * │   └── api-documentation.md
+ * ├── package.json
+ * ├── .env.example
+ * └── README.md
+ */
+
+// ==================== REQUERIMIENTOS DE SEGURIDAD CRÍTICOS ====================
+
+/**
+ * Implementar OBLIGATORIAMENTE:
+ * 
+ * 1. Validación robusta: Joi en todos los endpoints
+ * 2. Rate limiting: Diferenciado por endpoint y usuario
+ * 3. Sanitización: Contra SQL injection y XSS
+ * 4. Headers de seguridad: Helmet.js completo
+ * 5. Logging de seguridad: Winston con niveles apropiados
+ * 6. Cookies seguras: httpOnly, secure, sameSite
+ * 7. Autorización granular: Verificación por recurso y empresa
+ * 8. Encriptación: bcrypt con salt rounds 12+
+ * 
+ * Variables de entorno esenciales:
+ * NODE_ENV=development
+ * PORT=3000
+ * DB_HOST=localhost
+ * DB_USER=root
+ * DB_PASSWORD=
+ * DB_NAME=promogo_db
+ * JWT_SECRET=
+ * JWT_REFRESH_SECRET=
+ * REDIS_URL=
+ * CLOUDINARY_URL=
+ * CORS_ORIGIN=http://localhost:3000
+ * EMAIL_SERVICE_API_KEY=
+ */
+
+// ==================== FUNCIONALIDADES AVANZADAS ====================
+
+/**
+ * Cache Strategy:
+ * - Redis para sesiones activas
+ * - Cache de promociones por ubicación
+ * - Cache de datos de negocios frecuentes
+ * 
+ * Geolocalización:
+ * - Índices espaciales en MySQL
+ * - Endpoint optimizado para búsqueda por radio
+ * - Cache de coordenadas frecuentes
+ * 
+ * Validaciones de negocio:
+ * - Promociones no pueden solaparse fechas
+ * - Cupones con límites de uso
+ * - Verificación de geofencing
+ * - Validación de horarios de negocio
+ */
+
+// ==================== ENDPOINTS PRINCIPALES ESPERADOS ====================
+
+/**
+ * Auth:
+ * POST /api/auth/register
+ * POST /api/auth/login
+ * POST /api/auth/logout
+ * POST /api/auth/refresh
+ * POST /api/auth/forgot-password
+ * POST /api/auth/reset-password
+ * POST /api/auth/verify-email
+ * 
+ * Users:
+ * GET /api/users/profile
+ * PUT /api/users/profile
+ * GET /api/users/coupons
+ * GET /api/users/favorites
+ * POST /api/users/favorites/:promotionId
+ * DELETE /api/users/favorites/:promotionId
+ * 
+ * Businesses:
+ * GET /api/businesses
+ * POST /api/businesses (admin)
+ * GET /api/businesses/:id
+ * PUT /api/businesses/:id
+ * GET /api/businesses/:id/promotions
+ * GET /api/businesses/:id/analytics
+ * 
+ * Promotions:
+ * GET /api/promotions
+ * GET /api/promotions/nearby?lat=&lng=&radius=&category=
+ * GET /api/promotions/:id
+ * POST /api/promotions (business/admin)
+ * PUT /api/promotions/:id
+ * DELETE /api/promotions/:id
+ * POST /api/promotions/:id/approve (admin)
+ * 
+ * Coupons:
+ * POST /api/coupons/generate
+ * POST /api/coupons/redeem
+ * GET /api/coupons/:code/validate
+ * GET /api/coupons/user-history
+ * 
+ * Categories:
+ * GET /api/categories
+ * POST /api/categories (admin)
+ * PUT /api/categories/:id (admin)
+ * DELETE /api/categories/:id (admin)
+ */
+
+// ==================== CRITERIOS DE CALIDAD ====================
+
+/**
+ * El código debe incluir:
+ * - Comentarios claros en funciones críticas
+ * - Manejo de errores específicos y informativos
+ * - Validaciones exhaustivas en todos los niveles
+ * - Tests unitarios para lógica de negocio crítica
+ * - Documentación Swagger completa
+ * - Logging estructurado para debugging y monitoring
+
+ * 
+ * Performance:
+ * - Consultas MySQL optimizadas con índices apropiados
+ * - Paginación en listados
+ * - Compresión de respuestas
+ * - Cache estratégico de datos frecuentes
+ * 
+ * Escalabilidad:
+ * - Código modular y reutilizable
+ * - Separación clara de responsabilidades
+ * - Queue system preparado para tareas async
+ * - Configuración lista para load balancing
+ */
+
+// ==================== INSTRUCCIÓN FINAL ====================
+
+/**
+ * GENERA EL BACKEND COMPLETO siguiendo estas especificaciones, priorizando:
+ * 1. SEGURIDAD (validaciones, rate limiting, sanitización)
+ * 2. ESCALABILIDAD (cache, índices, modularidad)
+ * 3. MANTENIBILIDAD (clean code, documentación, tests)
+ * 
+ * Incluye ejemplos de uso, documentación completa y scripts de setup.
+ * Asegúrate de que el sistema sea production-ready desde el inicio.
+ */
